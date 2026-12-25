@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolis Liu | Frontend Developer & UI Designer</title>
+<meta name="description" content="Selected web interfaces, design work and interactive motion experiments by Rolis Liu.">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+<script defer src="assets/scene.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cover" id="top">
+<header>
+<a class="brand" href="#top"><i aria-hidden="true"></i>Rolis Liu</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a class="talk" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+<div class="hero">
+<div class="intro">
+<div class="hello"><img src="assets/rolis.jpg" alt="" width="48" height="48">Hi, I’m Rolis Liu</div>
+<h1><span><b>Creative</b></span> <span><b>Developer<em>.</em></b></span></h1>
+<p>I design interfaces and build websites with a focus on motion and interaction.</p>
+</div>
+<div class="art">
+<div class="stage" aria-hidden="true"><img src="assets/form0.png" width="950" height="950" alt="" fetchpriority="high"><canvas></canvas></div>
+</div>
+</div>
+<div class="tools">
+<a href="#work" class="scroll" aria-label="Scroll to work"><span class="circle" aria-hidden="true">↓</span>Scroll to work</a>
+<button class="motion" aria-pressed="true"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Motion on</span></button>
+<div class="select" role="group" aria-label="3D sculptures"><button class="circle" aria-label="Previous sculpture">←</button><span aria-live="polite">01 <small>/ 03</small></span><button class="circle" aria-label="Next sculpture">→</button></div>
+</div>
+</main>
+</div>
+<section id="work" aria-labelledby="works">
+<h2 id="works">Selected work<em>.</em></h2>
+<div class="projects">
+<article>
+<button class="project" aria-haspopup="dialog" aria-labelledby="cafe-pos-title" data-description="A café point-of-sale system with an editable menu and support for receipts. Staff can ring up orders online or offline. The point-of-sale screen, customer order queue, and mobile sales report show how the system is used.">
+<span class="picture picture--pos"><img src="assets/cafe-pos.webp" alt="Café checkout, customer order queue, and mobile sales dashboard" width="1254" height="1254" loading="lazy" decoding="async"></span>
+<span class="caption" id="cafe-pos-title">Café POS<span aria-hidden="true">↗</span></span>
+</button>
+<p>Editable menu, receipts, and checkout with or without an internet connection.</p>
+</article>
+<article>
+<button class="project" aria-haspopup="dialog" aria-labelledby="ruang-jiwa-title" data-description="An introduction to a mental health platform. A group photograph leads into a short statement of purpose and a row of contact options.">
+<span class="picture picture--portrait"><img src="assets/project-1.png" alt="Ruang Jiwa homepage design" width="1170" height="1861" loading="lazy"></span>
+<span class="caption" id="ruang-jiwa-title">Ruang Jiwa<span aria-hidden="true">↗</span></span>
+</button>
+<p>Mental health platform</p>
+</article>
+<article>
+<button class="project" aria-haspopup="dialog" aria-labelledby="my-journal-title" data-description="My Journal is an academic tracker for students. Use the calendar to check classes and upcoming exams, keep track of assignments and study sessions, and record grades.">
+<span class="picture picture--journal"><img src="assets/my-journal.webp" alt="My Journal mobile agenda, desktop calendar, and sign-in screen" width="1254" height="1254" loading="lazy" decoding="async"></span>
+<span class="caption" id="my-journal-title">My Journal<span aria-hidden="true">↗</span></span>
+</button>
+<p>An academic tracker for classes, assignments, grades, study sessions, and exams.</p>
+</article>
+</div>
+</section>
+<section id="about">
+<h2>About me<em>.</em></h2>
+<div><p>I’m Rolis, a full-stack developer and UI designer. I design interfaces and build the backend and databases that support them.</p>
+<p>I also consult on IT and business, helping teams choose the right tools and improve how they work day to day.</p>
+<a href="#top">Back to the sculptures ↑</a></div>
+</section>
+<footer id="contact">
+<h2>Let’s talk<em>.</em></h2>
+<a class="mail" href="mailto:rolisliu0@gmail.com">rolisliu0@gmail.com ↗</a>
+<div class="links"><a href="https://github.com/rolis1">GitHub</a><a href="https://www.linkedin.com/in/rolis-liu/">LinkedIn</a><a href="#top">Back to top ↑</a></div>
+</footer>
+<dialog aria-labelledby="title" aria-describedby="project-description">
+<div class="bar"><h2 id="title"></h2><button class="circle" aria-label="Close project">×</button></div>
+<p id="project-description"></p><div class="detail"></div>
+</dialog>
+</body></html>

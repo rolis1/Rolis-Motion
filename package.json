@@ -1,0 +1,17 @@
+{
+  "name": "rolis-motion",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild scene.js --bundle --minify --outfile=assets/scene.min.js"
+  },
+  "keywords": [],
+  "author": "",
+  "description": "",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
