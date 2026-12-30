@@ -4,6 +4,9 @@ const stage = document.querySelector('.stage'),
 const gl = canvas.getContext('webgl2', { alpha: true, antialias: true })
 if (gl) init()
 function init() {
+  const handle = stage.querySelector('.rotate')
+  const lightOffset = new T.Vector2()
+  const tint = { value: 0 }
   const renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true })
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20)
   camera.position.z = 6
@@ -52,6 +55,7 @@ function init() {
     return (cache[i] = g)
   }
   const mat = new T.ShaderMaterial({
+    uniforms: { lightOffset: { value: lightOffset }, tint },
     vertexShader: `attribute float shade;
   varying float occ;
   varying vec3 N,P;
@@ -62,6 +66,8 @@ function init() {
    gl_Position=projectionMatrix*vec4(P,1.);
   }`,
     fragmentShader: `varying vec3 N,P;
+  uniform vec2 lightOffset;
+  uniform float tint;
   varying float occ;
   varying vec2 st;
   void main(){
@@ -71,7 +77,7 @@ function init() {
    float wave=cos(f*6.283185);
    float k=1.-smoothstep(.23,.62,fwidth(f));
    vec3 b=normalize(n+tangent*(.16*sin(f*6.283185)*k));
-   vec3 l=normalize(vec3(-.52,.84,.55));
+   vec3 l=normalize(vec3(vec2(-.52,.84)+lightOffset,.55));
    float light=clamp(dot(b,l)*.53+.52,0.,1.);
    float rim=pow(1.-max(0.,n.z),3.);
    vec3 h=reflect(vec3(0.,0.,-1.),b);
@@ -82,11 +88,72 @@ function init() {
    col*=1.-.32*pow(.5+.5*wave,4.)*k;
    col*=vec3(pow(occ,.72),occ*occ,occ);
    col+=occ*(gloss*vec3(.52,.56,.49)+rim*vec3(.48,.33,.19));
-   gl_FragColor=vec4(col,1.);
+   gl_FragColor=vec4(mix(col,col.bgr,tint),1.);
   }`
   })
-  const mesh = new T.Mesh(shape(0), mat)
+  const mesh = new T.Mesh(shape(0).clone(), mat)
+  mesh.frustumCulled = false
   scene.add(mesh)
+  let target = shape(0)
+  let remaining = 0
+  // Each tube has the same vertex order. Blend from the last rendered frame
+  // so rapid changes can reverse direction without snapping.
+  function morph(dt) {
+    const amount = Math.min(1, dt / remaining)
+    for (const key of ['position', 'normal', 'shade']) {
+      const attribute = mesh.geometry.attributes[key]
+      const values = attribute.array
+      const destination = target.attributes[key].array
+      for (let i = 0; i < values.length; i++) {
+        values[i] += (destination[i] - values[i]) * amount
+      }
+      attribute.needsUpdate = true
+    }
+    remaining = Math.max(0, remaining - dt)
+  }
+  let drag = null
+  let yaw = 0
+  let pitch = 0
+  let moved = false
+  handle.onpointerdown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return
+    handle.setPointerCapture(event.pointerId)
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch }
+    moved = false
+  }
+  handle.onpointermove = (event) => {
+    if (drag?.id !== event.pointerId) return
+    const dx = event.clientX - drag.x
+    const dy = event.clientY - drag.y
+    if (!moved && Math.hypot(dx, dy) < 4) return
+    moved = true
+    handle.dataset.used = ''
+    const scale = 2 * Math.PI / handle.clientWidth
+    yaw = drag.yaw + dx * scale
+    pitch = drag.pitch + dy * scale
+    queue()
+  }
+  handle.onlostpointercapture = () => { drag = null }
+  handle.onclick = (event) => {
+    if (event.detail && moved) return
+    handle.dataset.used = ''
+    yaw += Math.PI / 6
+    if (event.detail === 3) tint.value = 1 - tint.value
+    queue()
+  }
+  handle.onkeydown = (event) => {
+    const step = Math.PI / 12
+    switch (event.key) {
+      case 'ArrowLeft': yaw -= step; break
+      case 'ArrowRight': yaw += step; break
+      case 'ArrowUp': pitch -= step; break
+      case 'ArrowDown': pitch += step; break
+      case 'Home': yaw = pitch = tint.value = 0; break
+      default: return
+    }
+    event.preventDefault()
+    queue()
+  }
   let time = 0,
     last = 0,
     x = 0,
@@ -97,21 +164,23 @@ function init() {
     frame = 0
   function render(now) {
     frame = 0
-    if (!visible || document.hidden) return
+    if (!visible || document.hidden || gl.isContextLost()) return
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     const on = !document.body.classList.contains('still')
     if (on) {
-      time += dt
+      if (!drag) time += dt
       x += (tx - x) * (1 - Math.exp(-dt * 5))
       y += (ty - y) * (1 - Math.exp(-dt * 5))
       queue()
     }
-    mesh.rotation.set(0.22 + 0.28 * Math.sin(time * 0.61) + y, 0.27 * Math.sin(time * 0.78) + x, 0.34 + time * 0.135)
+    if (remaining) morph(on ? dt : remaining)
+    lightOffset.set(x * 0.75, -y * 0.65)
+    mesh.rotation.set(0.22 + 0.28 * Math.sin(time * 0.61) + y + pitch, 0.27 * Math.sin(time * 0.78) + x + yaw, 0.34 + time * 0.135)
     mesh.position.y = 0.018 * Math.sin(time * 1.6)
     renderer.render(scene, camera)
-    if (canvas.style.opacity !== '1') {
-      canvas.style.opacity = 1
+    if (handle.hidden) {
+      handle.hidden = false
       stage.querySelector('img').style.visibility = 'hidden'
     }
   }
@@ -135,16 +204,14 @@ function init() {
   })
   window.addEventListener('motion', queue)
   window.addEventListener('formchange', (e) => {
-    mesh.geometry = shape(e.detail)
+    target = shape(e.detail)
+    remaining = 0.55
     queue()
   })
-  canvas.addEventListener('webglcontextlost', () => {
-    visible = false
-    canvas.style.opacity = 0
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault()
+    handle.hidden = true
     stage.querySelector('img').style.visibility = 'visible'
   })
-  canvas.addEventListener('webglcontextrestored', () => {
-    visible = true
-    queue()
-  })
+  canvas.addEventListener('webglcontextrestored', queue)
 }

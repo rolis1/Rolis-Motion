@@ -3,60 +3,129 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rolis Liu | Frontend Developer & UI Designer</title>
+    <title>Rolis Liu | Full-stack Developer & UI Designer</title>
     <meta name="description" content="Selected web interfaces, design work and interactive motion experiments by Rolis Liu." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      const themeKey = 'rolis-motion.theme'
+      const systemDark = matchMedia('(prefers-color-scheme: dark)')
+      let themePreference
+      try {
+        themePreference = localStorage.getItem(themeKey)
+      } catch {
+        // Use the system preference when storage is unavailable.
+      }
+      function resolveTheme() {
+        if (themePreference === 'dark' || themePreference === 'light') return themePreference
+        return systemDark.matches ? 'dark' : 'light'
+      }
+      document.documentElement.dataset.theme = resolveTheme()
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script defer src="main.js"></script>
     <script defer src="assets/scene.min.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="cover" id="top">
+    <a class="skip" href="#main" data-id="Lewati ke konten">Skip to content</a>
+    <div id="top">
       <header>
         <a class="brand" href="#top"><i aria-hidden="true"></i>Rolis Liu</a>
-        <nav aria-label="Main">
-          <a href="#work">Work</a><a href="#about">About</a><a class="talk" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+        <nav aria-label="Main" data-id-label="Utama">
+          <a href="#work" data-id="Karya">Work</a>
+          <a href="#play" data-id="Eksperimen">Playground</a>
+          <a href="#about" data-id="Tentang">About</a>
         </nav>
+        <div class="language" role="radiogroup" aria-label="Language" data-id-label="Bahasa" hidden>
+          <label lang="en"><input type="radio" name="language" value="en" aria-label="English" checked /><span>EN</span></label>
+          <label lang="id"><input type="radio" name="language" value="id" aria-label="Bahasa Indonesia" /><span>ID</span></label>
+        </div>
+        <button class="theme" role="switch" aria-checked="false" aria-label="Dark mode" data-id-label="Mode gelap">
+          <span class="sky" aria-hidden="true">
+            <span class="stars"></span>
+            <span class="cloud"></span>
+            <span class="orb"></span>
+          </span>
+        </button>
+        <a class="talk" href="#contact" data-id="Kontak ">Let’s talk <span aria-hidden="true">↗</span></a>
       </header>
-      <main id="main">
+    </div>
+    <main id="main">
+      <div class="cover">
         <div class="hero">
           <div class="intro">
-            <div class="hello"><img src="assets/rolis.jpg" alt="" width="48" height="48" />Hi, I’m Rolis Liu</div>
+            <div class="hello"><img src="assets/rolis.jpg" alt="" width="48" height="48" /><span data-id="Halo, saya Rolis Liu">Hi, I’m Rolis Liu</span></div>
             <h1>
-              <span><b>Creative</b></span>
-              <span><b>Developer<em>.</em></b></span>
+              <span><b data-id="Developer">Creative</b></span>
+              <span><b data-id="Kreatif">Developer<em>.</em></b></span>
             </h1>
-            <p>I design interfaces and build websites with a focus on motion and interaction.</p>
+            <p data-id="Saya merancang antarmuka dan membangun aplikasi web, dari kasir kafe hingga agenda kuliah.">I design interfaces and build full-stack web apps, from café checkouts to student planners.</p>
+            <a href="#work" class="scroll"><span data-id="Lihat karya">View my work</span><span class="circle" aria-hidden="true">↓</span></a>
           </div>
           <div class="art">
-            <div class="stage" aria-hidden="true"><img src="assets/form0.png" width="950" height="950" alt="" fetchpriority="high" /><canvas></canvas></div>
+            <div class="stage">
+              <img src="assets/form0.png" width="950" height="950" alt="Orange ribbed sculpture" data-id-alt="Objek jingga beralur" fetchpriority="high" />
+              <button class="rotate" hidden aria-label="Rotate sculpture. Drag or use arrow keys. Home resets the angle." data-id-label="Putar objek dengan menggeser atau menekan tombol panah. Tekan Home untuk mengatur ulang sudut.">
+                <canvas aria-hidden="true"></canvas>
+              </button>
+            </div>
           </div>
         </div>
         <div class="tools">
-          <a href="#work" class="scroll" aria-label="Scroll to work"><span class="circle" aria-hidden="true">↓</span>Scroll to work</a>
           <button class="motion" aria-pressed="true">
             <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Motion on</span>
           </button>
-          <div class="select" role="group" aria-label="3D sculptures">
-            <button class="circle" aria-label="Previous sculpture">←</button><span aria-live="polite">01 <small>/ 03</small></span><button class="circle" aria-label="Next sculpture">→</button>
+          <span class="drag-hint" data-id="Geser untuk memutar">Drag to rotate</span>
+          <div class="select" role="group" aria-label="3D sculptures" data-id-label="Objek 3D">
+            <span aria-live="polite" aria-atomic="true"><small>01 / 03</small><span class="form-name">Trefoil</span></span>
+            <button class="circle" aria-label="Previous sculpture" data-id-label="Objek sebelumnya">←</button>
+            <button class="circle" aria-label="Next sculpture" data-id-label="Objek berikutnya">→</button>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    <section class="toolkit" aria-labelledby="toolkit-title">
+      <h2 id="toolkit-title" data-id="Teknologi &amp; alat">Tools &amp; technologies</h2>
+      <div class="ticker">
+        <ul>
+          <li><img src="assets/stack/html5.svg" alt="" />HTML</li>
+          <li><img src="assets/stack/css.svg" alt="" />CSS</li>
+          <li><img src="assets/stack/javascript.svg" alt="" />JavaScript</li>
+          <li><img src="assets/stack/php.svg" alt="" />PHP</li>
+          <li><img src="assets/stack/microsoftsqlserver.svg" alt="" />SQL Server</li>
+          <li><img src="assets/stack/threedotjs.svg" alt="" />Three.js</li>
+          <li><img src="assets/stack/webgl.svg" alt="" />WebGL</li>
+          <li><img src="assets/stack/figma.svg" alt="" />Figma</li>
+          <li><img src="assets/stack/python.svg" alt="" />Python</li>
+          <li><img src="assets/stack/cplusplus.svg" alt="" />C++</li>
+          <li><img src="assets/stack/canva.svg" alt="" />Canva</li>
+        </ul>
+      </div>
+      <button class="ticker-toggle circle" aria-label="Pause scrolling" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+    </section>
     <section id="work" aria-labelledby="works">
-      <h2 id="works">Selected work<em>.</em></h2>
+      <div class="section-head">
+        <h2 id="works" data-id="Karya pilihan">Selected work<em>.</em></h2>
+        <div class="views" role="group" aria-label="Project layout" data-id-label="Tampilan proyek" hidden>
+          <button aria-pressed="true" aria-label="Grid view" data-id-label="Tampilan kisi">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zm11 0h7v7h-7zM1 12h7v7H1zm11 0h7v7h-7z"/></svg>
+          </button>
+          <button aria-pressed="false" aria-label="List view" data-id-label="Tampilan daftar">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 3h18M1 10h18M1 17h18"/></svg>
+          </button>
+        </div>
+      </div>
       <div class="projects">
-        <article>
+        <article data-slug="cafe-pos">
           <button
             class="project"
             aria-haspopup="dialog"
             aria-labelledby="cafe-pos-title"
-            data-description="A café point-of-sale system with an editable menu and support for receipts. Staff can ring up orders online or offline. The point-of-sale screen, customer order queue, and mobile sales report show how the system is used."
           >
             <span class="picture picture--pos"
               ><img
                 src="assets/cafe-pos.webp"
-                alt="Café checkout, customer order queue, and mobile sales dashboard"
+                alt="Café checkout, customer order queue, and mobile sales dashboard" data-id-alt="Kasir kafe, antrean pesanan, dan laporan penjualan di ponsel"
                 width="1254"
                 height="1254"
                 loading="lazy"
@@ -64,33 +133,47 @@
             /></span>
             <span class="caption" id="cafe-pos-title">Café POS<span aria-hidden="true">↗</span></span>
           </button>
-          <p>Editable menu, receipts, and checkout with or without an internet connection.</p>
+          <p data-id="Kelola menu, cetak struk, dan proses pembayaran dengan atau tanpa koneksi internet.">Editable menu, receipts, and checkout with or without an internet connection.</p>
+          <template>
+            <h3 data-id="Tantangan">The challenge</h3>
+            <p data-id="Bagaimana agar kafe tetap bisa menerima pesanan saat internet terputus dan pelanggan tetap bisa memantau pesanan mereka?">How can a café keep taking orders when the internet drops and still give customers a way to follow their order?</p>
+            <h3 data-id="Solusi">The solution</h3>
+            <p data-id="Staf bisa mengubah menu, mencatat transaksi, dan menerbitkan struk. Kasir tetap berfungsi saat offline. Pelanggan bisa melihat pesanan yang sudah siap di layar antrean.">Staff can edit the menu, ring up a sale and issue a receipt. Checkout works online and offline. A separate queue shows customers which orders are ready.</p>
+            <h3 data-id="Dari kasir ke ponsel">From counter to phone</h3>
+            <p data-id="Layar kasir menampilkan menu dan pesanan berdampingan. Pemilik kafe bisa memantau penjualan lewat ponsel saat berada di luar kafe.">The checkout screen puts menu items and the current order side by side. The mobile report gives the owner a way to check sales away from the register.</p>
+          </template>
         </article>
-        <article>
+        <article data-slug="ruang-jiwa">
           <button
             class="project"
             aria-haspopup="dialog"
             aria-labelledby="ruang-jiwa-title"
-            data-description="An introduction to a mental health platform. A group photograph leads into a short statement of purpose and a row of contact options."
           >
             <span class="picture picture--portrait"
-              ><img src="assets/project-1.png" alt="Ruang Jiwa homepage design" width="1170" height="1861" loading="lazy"
+              ><img src="assets/project-1.png" alt="Ruang Jiwa homepage design" data-id-alt="Desain beranda Ruang Jiwa" width="1170" height="1861" loading="lazy"
             /></span>
             <span class="caption" id="ruang-jiwa-title">Ruang Jiwa<span aria-hidden="true">↗</span></span>
           </button>
-          <p>Mental health platform</p>
+          <p data-id="Halaman pengenalan platform kesehatan mental dengan akses ke Instagram, GitHub, dan email.">A mental health landing page with links to Instagram, GitHub, and email.</p>
+          <template>
+            <h3 data-id="Tantangan">The challenge</h3>
+            <p data-id="Bagaimana cara menjelaskan tujuan Ruang Jiwa dan memberi pengunjung cara untuk menghubungi tim dalam satu layar?">How can one screen explain what Ruang Jiwa does and give visitors a way to reach the team?</p>
+            <h3 data-id="Solusi">The solution</h3>
+            <p data-id="Foto meditasi membuka halaman. Di bawahnya, nama Ruang Jiwa dan satu kalimat pendek memperkenalkan fokus platform pada kesehatan mental.">A photograph of people meditating opens the page. The name and a single sentence below it introduce the platform’s focus on mental health.</p>
+            <h3 data-id="Kontak pertama">First contact</h3>
+            <p data-id="Pilihan kontak disusun dalam satu baris agar pengunjung mudah membandingkannya.">The contact options sit together in a single row so visitors can compare channels at a glance.</p>
+          </template>
         </article>
-        <article>
+        <article data-slug="my-journal">
           <button
             class="project"
             aria-haspopup="dialog"
             aria-labelledby="my-journal-title"
-            data-description="My Journal is an academic tracker for students. Use the calendar to check classes and upcoming exams, keep track of assignments and study sessions, and record grades."
           >
             <span class="picture picture--journal"
               ><img
                 src="assets/my-journal.webp"
-                alt="My Journal mobile agenda, desktop calendar, and sign-in screen"
+                alt="My Journal mobile agenda, desktop calendar, and sign-in screen" data-id-alt="Agenda di ponsel, kalender desktop, dan halaman masuk My Journal"
                 width="1254"
                 height="1254"
                 loading="lazy"
@@ -98,32 +181,131 @@
             /></span>
             <span class="caption" id="my-journal-title">My Journal<span aria-hidden="true">↗</span></span>
           </button>
-          <p>An academic tracker for classes, assignments, grades, study sessions, and exams.</p>
+          <p data-id="Agenda untuk mengatur jadwal kuliah, tugas, nilai, sesi belajar, dan ujian.">An academic tracker for classes, assignments, grades, study sessions, and exams.</p>
+          <template>
+            <h3 data-id="Tantangan">The challenge</h3>
+            <p data-id="Mahasiswa perlu mencari waktu belajar di sela jadwal kuliah, tenggat tugas, dan ujian.">Students need to fit study sessions around fixed class times, assignment deadlines and exams.</p>
+            <h3 data-id="Solusi">The solution</h3>
+            <p data-id="My Journal menyatukan semua kegiatan dalam satu kalender. Mahasiswa bisa menjadwalkan sesi belajar di sela kuliah dan mencatat nilai saat hasil ujian keluar.">My Journal brings those commitments into one calendar. Students can plan study sessions alongside classes and record grades when results arrive.</p>
+            <h3 data-id="Satu pekan, dua tampilan">Two views of the same week</h3>
+            <p data-id="Kalender di desktop memudahkan mahasiswa mencari waktu luang di antara kelas. Di ponsel, agenda menampilkan daftar kegiatan terdekat yang mudah dibaca saat bepergian.">The desktop calendar makes it easier to spot open time between classes. The mobile agenda puts the next commitments in a list for a quick check on the go.</p>
+          </template>
         </article>
       </div>
     </section>
-    <section id="about">
-      <h2>About me<em>.</em></h2>
-      <div>
-        <p>I’m Rolis, a full-stack developer and UI designer. I design interfaces and build the backend and databases that support them.</p>
-        <p>I also consult on IT and business, helping teams choose the right tools and improve how they work day to day.</p>
-        <a href="#top">Back to the sculptures ↑</a>
+    <section id="play" aria-labelledby="play-title">
+      <div class="section-head">
+        <h2 id="play-title" data-id="Eksperimen">Playground<em>.</em></h2>
+        <button class="save">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>
+          <span data-id="Unduh PNG">Save PNG</span>
+        </button>
+      </div>
+      <p class="export-status" role="status"></p>
+      <div class="lab-bar">
+      <div class="experiments" role="group" aria-label="Choose an experiment" data-id-label="Pilih eksperimen">
+        <button aria-pressed="true" data-id="Gelombang">Wave</button>
+        <button aria-pressed="false" data-id="Orbit">Orbit</button>
+        <button aria-pressed="false" data-id="Huruf">Type</button>
+        <button aria-pressed="false" data-id="Simpul">Knot</button>
+      </div>
+      <label class="word" hidden><span data-id="Teks">Text</span><input id="word" type="text" maxlength="16" autocomplete="off" /></label>
+      </div>
+      <div class="lab-stage">
+        <canvas id="experiment" role="img" aria-label="A ribbon of orange waves"></canvas>
+        <input id="position" type="range" min="0" max="100" value="50" aria-describedby="lab-hint" />
+      </div>
+      <label for="position" id="lab-hint" data-id="Posisi pola · Geser di kanvas atau gunakan tombol panah kiri dan kanan.">Pattern position · Drag across the canvas or use the left and right arrow keys.</label>
+      <div class="controls">
+        <label><span data-id="Intensitas">Intensity</span><input id="intensity" type="range" min="0" max="100" value="55" /><span aria-hidden="true">55%</span></label>
+        <label><span data-id="Kecepatan">Speed</span><input id="speed" type="range" min="0.25" max="2" step="0.25" value="1" /><span aria-hidden="true">1×</span></label>
+        <button class="reset" data-id="Atur ulang">Reset</button>
+        <button class="pause">Pause</button>
       </div>
     </section>
-    <footer id="contact">
-      <h2>Let’s talk<em>.</em></h2>
-      <a class="mail" href="mailto:rolisliu0@gmail.com">rolisliu0@gmail.com ↗</a>
-      <div class="links">
-        <a href="https://github.com/rolis1">GitHub</a><a href="https://www.linkedin.com/in/rolis-liu/">LinkedIn</a><a href="#top">Back to top ↑</a>
+    <section id="about">
+      <h2 data-id="Tentang saya">About me<em>.</em></h2>
+      <div>
+        <p data-id="Saya Rolis, developer full-stack dan desainer UI. Saya merancang antarmuka serta membangun sistem backend dan basis data yang mendukungnya.">I’m Rolis, a full-stack developer and UI designer. I design interfaces and build the backend and databases that support them.</p>
+        <p data-id="Saya juga menyediakan konsultasi TI dan bisnis untuk membantu tim memilih alat yang sesuai dan memperbaiki cara kerja sehari-hari.">I also consult on IT and business, helping teams choose the right tools and improve how they work day to day.</p>
+        <a href="#experience" data-id="Pengalaman &amp; pendidikan ↓">Experience &amp; education ↓</a>
+      </div>
+    </section>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-id="Pengalaman &amp; pendidikan">Experience &amp; education<em>.</em></h2>
+      <ol class="timeline">
+        <li>
+          <details open>
+            <summary>
+              <span class="period" data-id="6 bulan">6 months</span>
+              <span class="role" data-id="Magang Software Engineer">Software Engineer Intern</span>
+              <span>PT AT Indonesia</span>
+            </summary>
+            <p data-id="Saya mengembangkan dua sistem dengan PHP native dan Microsoft SQL Server di PT AT Indonesia. Perusahaan Grup Astra ini memproduksi suku cadang melalui proses pengecoran dan pemesinan.">I built two systems using native PHP and Microsoft SQL Server at PT AT Indonesia, an Astra Group company that manufactures parts through casting and machining.</p>
+            <p data-id="Sistem pertama membantu tim mencatat, merekap, dan memvisualisasikan temuan abnormal. Sistem kedua berupa lembar pemeriksaan digital (e-checksheet). Keduanya membantu mengurangi waktu kerja manual dan penggunaan kertas.">The first system helped the team log, summarize, and visualize reported abnormalities. The second was an electronic inspection checklist (e-checksheet). Together, they reduced the time spent on manual tasks and cut paper use.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <span class="period" data-id="Proyek lepas">Freelance</span>
+              <span class="role" data-id="Pengembang Web">Web Developer</span>
+              <span data-id="Kasir multicabang dan situs jasa pemandu wisata">Multi-location POS and tour guide website</span>
+            </summary>
+            <p data-id="Saya membangun sistem kasir untuk jaringan gerai kopi. Staf di setiap cabang bisa memproses transaksi secara online maupun offline.">I built a point-of-sale system for a chain of coffee stands. Staff at every location can process sales online or offline.</p>
+            <p data-id="Saya juga membuat situs profil perusahaan untuk penyedia jasa pemandu wisata dan mengintegrasikan payment gateway agar pelanggan bisa membayar secara online.">I also built a website showcasing a tour guide company and its services. I integrated a payment gateway so customers can pay online.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <span class="period" data-id="Mulai 2023">Started 2023</span>
+              <span class="role" data-id="S1 Informatika">Bachelor of Computer Science</span>
+              <span>Universitas Singaperbangsa Karawang</span>
+            </summary>
+            <p data-id="Saya mendalami rekayasa perangkat lunak dan data. Pada 2023, saya bergabung dengan Google Developer Student Club di Unsika.">I focused on software engineering and data. In 2023, I joined the Google Developer Student Club at Unsika.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+    </main>
+    <footer id="contact" aria-labelledby="contact-title">
+      <div class="contact-main">
+        <h2 id="contact-title" data-id="Hubungi saya">Let’s talk<em>.</em></h2>
+        <div class="email-actions">
+          <a class="mail" href="mailto:rolisliu0@gmail.com">rolisliu0@gmail.com</a>
+          <button class="copy" aria-live="polite">Copy email</button>
+        </div>
+      </div>
+      <div class="profiles">
+        <a href="https://www.instagram.com/rolis_liu/">Instagram <span>@rolis_liu</span><i aria-hidden="true">↗</i></a>
+        <a href="https://www.linkedin.com/in/rolis-liu/">LinkedIn <span>Rolis Liu</span><i aria-hidden="true">↗</i></a>
+        <a href="https://github.com/rolis1">GitHub <span>@rolis1</span><i aria-hidden="true">↗</i></a>
+      </div>
+      <div class="contact-end">
+        <span class="brand"><i aria-hidden="true"></i>Rolis Liu</span>
+        <a href="#top"><span data-id="Ke atas">Back to top</span><span class="circle" aria-hidden="true">↑</span></a>
       </div>
     </footer>
     <dialog aria-labelledby="title" aria-describedby="project-description">
       <div class="bar">
         <h2 id="title"></h2>
-        <button class="circle" aria-label="Close project">×</button>
+        <button class="circle" aria-label="Close project" data-id-label="Tutup proyek" autofocus>×</button>
       </div>
-      <p id="project-description"></p>
-      <div class="detail"></div>
+      <div class="case">
+        <div class="preview">
+          <button class="detail" aria-expanded="false" aria-label="Enlarge preview" data-id-label="Perbesar gambar"></button>
+          <p class="image-status" role="status"></p>
+        </div>
+        <div>
+          <p id="project-description"></p>
+          <div class="study"></div>
+        </div>
+      </div>
+      <div class="case-nav">
+        <button class="previous-project"></button>
+        <button class="next-project"></button>
+      </div>
     </dialog>
   </body>
 </html>

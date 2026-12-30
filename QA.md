@@ -1,94 +1,92 @@
-# Rolis Motion | Laporan pengujian
+# Rolis Motion | Hasil pengujian
 
-PASS pada Chrome lokal melalui Playwright. Pengujian mencakup WebGL dengan SwiftShader dan mode tanpa WebGL. Pengujian tidak mengukur FPS, Lighthouse atau Core Web Vitals. Belum ada pengujian perangkat fisik atau browser lain.
+**PASS** untuk pengujian lokal Chromium 161 dengan Playwright. Pengujian memakai berkas lokal, WebGL melalui SwiftShader, dan mode tanpa WebGL. Cakupan tidak termasuk perangkat fisik, Firefox, Safari, kepemilikan akun eksternal, Lighthouse, FPS, atau Core Web Vitals.
 
 ## 1. Pemeriksaan wajib
 
-- R-02 PASS. Teks situs bebas tanda pisah panjang.
-- R-03 PASS. Lebar dokumen sama dengan viewport di 320, 375, 390, 768, 1024, 1280 dan 1440 piksel. Target aktif minimal 44 piksel.
-- R-17 PASS. Penghitung 01 sampai 03 mengikuti tiga geometri nyata.
-- R-18 PASS. Tidak ada testimoni.
-- R-23 PASS. Potret dan gambar karya memakai aset lama. Teks nama dan motif putar menjadi identitas visual dalam lingkup desain yang didelegasikan.
-- R-24 PASS. Semua tautan bagian mengarah ke ID yang ada.
-- R-25 PASS. Teks utama #191917 dan sekunder #504f4c serta #666560 di atas #f8f7f3 melampaui 4.5 banding 1. Teks galeri #c2c1bd di atas #191917. Jingga hanya aksen.
-- R-26 PASS. Hasil setiap kontrol dicatat di bawah.
-- R-27 PASS. Isi statis, tanpa permintaan data. PNG terlihat sebelum renderer siap dan menggantikan WebGL jika tidak tersedia.
-- R-28 PASS. Tanpa FAQ.
-- R-32 PASS. Tab dan Enter membuka pintasan. Enter membuka dialog, Escape menutup dan mengembalikan fokus ke proyek. Garis fokus 3 piksel.
-- R-33 PASS. Kode sumber langsung dan build esbuild tanpa skrip penambal.
-- R-34 PASS. Satu palet tetap, tanpa tombol tema.
-- R-35 PASS. npm run build sukses. Uji akhir tanpa error konsol.
-- R-36 PASS. Tanpa klaim skor atau hasil bisnis.
-- R-37 PASS. Arahan portofolio penuh gerak dan tiga tingkat desain ditetapkan sebelum implementasi.
-- R-38 PASS. Sumber proyek dan kontak tercatat di README.
-- R-39 PASS. HTML lang en, judul, landmark, satu H1, tombol asli, nama aksesibel dan pointer. Reduced motion memulai halaman dalam keadaan diam.
-- R-40 PASS. Dimensi gambar ditetapkan, gambar utama prioritas tinggi, skrip lokal defer.
+- R-02 PASS. Pemeriksaan teks HTML dan JavaScript tidak menemukan tanda pisah panjang.
+- R-03 PASS. Tidak ada luapan horizontal pada 320, 360, 375, 390, 480, 640, 720, 735, 768, 800, 820, 844, 900, 1024, 1280, 1366, 1440 dan 1920 piksel. Target interaktif halaman berukuran minimal 44 × 44 piksel.
+- R-17 PASS. Nomor objek sesuai tiga bentuk. Angka kontrol berasal dari nilai input.
+- R-18 PASS. Tidak terdapat testimoni.
+- R-23 PASS. Foto, motif radial, objek 3D, ikon teknologi dan pratinjau menggunakan materi proyek. Pola keempat memvisualisasikan kurva yang sudah ada.
+- R-24 PASS. Semua tautan bagian mengarah ke ID yang tersedia.
+- R-25 PASS. Rasio kontras teks utama dan sekunder terhadap latar terang sebesar 16,42 dan 7,64. Pada tema gelap nilainya 15,97 dan 9,78. Teks sekunder galeri paling rendah 9,77. Panah gelap di atas jingga paling rendah 5,56.
+- R-26 PASS. Rekaman kontrol tersedia di bawah.
+- R-27 PASS. Data proyek bersifat statis. Gambar yang gagal dimuat menampilkan keterangan, masukan kosong memakai kata bawaan, dan ekspor memiliki status proses serta pesan kegagalan. Simulasi kegagalan ekspor mengaktifkan kembali tombol.
+- R-28 PASS. Halaman tidak memuat FAQ.
+- R-32 PASS. Tab dan Enter mencapai konten, Enter membuka detail, Escape mengembalikan fokus ke proyek, dan fokus terlihat melalui garis luar.
+- R-33 PASS. Perubahan ditulis langsung pada HTML, JS, dan CSS. esbuild hanya membundel sumber Three.js.
+- R-34 PASS. Kedua tema diuji pada kedua bahasa. Pilihan tema dan bahasa bertahan setelah muat ulang.
+- R-35 PASS. Build esbuild cocok dengan bundel situs. Pengujian interaksi selesai tanpa galat JavaScript atau konsol.
+- R-36 PASS. Tidak ada skor performa atau hasil bisnis tambahan.
+- R-37 PASS. Arah editorial dan tiga tingkat desain mengikuti DESIGN.md.
+- R-38 PASS. Nama proyek cocok dengan artikel dan gambar sumber. Teks Ruang Jiwa merujuk foto meditasi pada pratinjau.
+- R-39 PASS. Bahasa dokumen berganti EN/ID. Satu H1, landmark, tombol asli, label input, alt gambar, dan fokus tersedia. Preferensi pengurangan gerak memulai halaman dalam keadaan diam.
+- R-40 PASS. Gambar utama memiliki dimensi dan prioritas tinggi. Gambar galeri dimuat saat dibutuhkan. Ikon dan kanvas memiliki ruang tetap. Skrip eksternal lokal memakai defer.
 
-### Rekaman interaksi
+### Hasil interaksi
 
-- Skip to content membuka #main dengan keyboard.
-- Rolis Liu membuka #top.
-- Work dan Scroll to work masing-masing membuka #work.
-- About membuka #about.
-- Let’s talk membuka #contact.
-- Ruang Jiwa membuka dialog pertama. Tombol silang menutupnya.
-- JagoGitar membuka dialog kedua. Escape menutupnya.
-- Back to the sculptures dan Back to top masing-masing membuka #top.
-- Next sculpture menghasilkan 02, 03, lalu 01. Previous sculpture mengembalikan 02 ke 01.
-- Motion on dan Motion off mengubah status. Dua screenshot berjarak 400 ms identik setelah jeda.
-- Klik email menghasilkan mailto:rolisliu0@gmail.com.
-- Klik GitHub menghasilkan https://github.com/rolis1.
-- Klik LinkedIn menghasilkan https://www.linkedin.com/in/rolis-liu/.
-- Tiga klik eksternal dicegat untuk memeriksa tujuan. Tidak ada email terkirim atau pemeriksaan kepemilikan akun.
+| Kontrol | Hasil |
+| --- | --- |
+| Lewati ke konten, nama di header | Tab dan Enter menuju #main. Nama menuju #top. |
+| Karya, Lihat karya, Eksperimen, Tentang, Kontak | Membuka #work, #work, #play, #about, dan #contact. |
+| EN dan ID | Judul, kontrol, label gambar dan teks studi kasus berganti bahasa. |
+| Sakelar tema | Memilih terang dan gelap, termasuk saat animasi aktif. |
+| Objek sebelumnya dan berikutnya | Penghitung berputar 01, 02, 03, 01 dan kembali ke 03. PNG berganti ketika WebGL tidak tersedia. |
+| Objek 3D | Klik, geser, empat panah dan Home diuji. Simulasi hilangnya konteks menampilkan PNG dan tetap memungkinkan pemilihan objek. |
+| Gerak halaman dan jeda teknologi | Status gerak berubah dua arah. Jeda lokal menghentikan dan melanjutkan daftar. Saat gerak halaman mati semua teknologi tersedia sebagai daftar statis. |
+| Kisi dan daftar | Susunan dan status pilihan berubah. Proyek dapat dibuka dari kedua tampilan. |
+| Café POS, Ruang Jiwa, My Journal | Masing-masing membuka judul, isi dan gambar sesuai slug. Klik gambar memperbesar dan memperkecil. |
+| Proyek sebelumnya, berikutnya dan panah keyboard | Judul dan alamat berpindah dua arah, termasuk dari ujung daftar. |
+| Silang, Escape, klik di luar, Back | Menutup dialog. Forward membuka lagi. Muat ulang #work/ruang-jiwa menampilkan Ruang Jiwa. |
+| Simulasi gambar rusak | Keterangan pengganti tampil. Berpindah ke proyek berikutnya memulihkan pratinjau. |
+| Gelombang, Orbit, Huruf, Simpul | Empat gambar berbeda dirender. Hanya Huruf yang menampilkan kolom teks. |
+| Teks, posisi, intensitas, kecepatan | Masukan Rolis Liu tampil di kanvas. Geser, klik dan tombol panah mengubah posisi. Intensitas mencapai 100% dan kecepatan 1,25×. |
+| Putar di sini, Jeda, Atur ulang | Animasi lokal berjalan saat gerak halaman tetap mati. Jeda menonaktifkan kecepatan. Reset mengembalikan 55%, 1×, posisi tengah, dan teks bawaan. |
+| Unduh PNG | Empat unduhan pada desktop dan empat pada emulasi ponsel berhasil dibuka sebagai PNG berisi gambar dengan latar buram penuh. |
+| Pengalaman dan pendidikan | Tautan menuju #experience. Ketiga rincian bisa dibuka dan ditutup dengan klik dan Enter. |
+| Salin email | Chromium lokal menyeleksi alamat saat akses clipboard ditolak. Simulasi Clipboard API menerima alamat yang sesuai. Penulisan ke clipboard sistem tidak diuji. |
+| Email, Instagram, LinkedIn, GitHub | Klik dicegat saat pengujian. Tujuannya rolisliu0@gmail.com, instagram.com/rolis_liu/, linkedin.com/in/rolis-liu/, dan github.com/rolis1. Tidak ada pesan dikirim. |
+| Ke atas | Kembali ke #top. |
 
 ## 2. Fungsi visual
 
-- R-01 PASS. Gradasi lokal menggambarkan bayangan dan material jingga.
-- R-04 PASS. Gelombang mengikuti keadaan animasi.
-- R-06 PASS. DM Sans variabel merapatkan judul sambil menjaga teks isi terbaca.
-- R-07 PASS. Bidang polos memberi ruang gerak.
-- R-08 PASS. Panah menerangkan arah gulir, pemilihan, dan pembukaan.
-- R-09 PASS. Tanpa lencana status.
-- R-10 PASS. Tidak ada lapisan kaca.
-- R-12 PASS. Bayangan membedakan objek dan bidang pratinjau.
-- R-13 PASS. Tanpa efek pendar antarmuka.
-- R-14 PASS. Lebar karya mengikuti proporsi sumber.
-- R-19 PASS. Gerak masuk judul, putaran objek, respons penunjuk dan bukaan galeri dibedakan menurut peran.
-- R-22 PASS. Geometri parametrik menjadi demonstrasi interaksi langsung.
+- R-01 PASS. Gradasi memberi volume pada objek dan membedakan siang dari malam pada sakelar tema.
+- R-04 PASS. Kisi, garis daftar, ikon unduhan, dan tanda pembesaran mewakili aksi terkait.
+- R-06 PASS. DM Sans variabel menyatukan judul rapat dan isi yang lebih renggang.
+- R-07 PASS. Bidang polos menyisakan ruang bagi kurva beralur.
+- R-08 PASS. Panah menunjukkan arah gulir, perpindahan proyek dan pembukaan detail.
+- R-09 PASS. Indikator angka menandai posisi pilihan, tanpa lencana promosi.
+- R-10 PASS. Tidak ada lapisan kaca kabur.
+- R-12 PASS. Bayangan menandai jarak objek dari bidang dan membedakan gambar potret dari alasnya.
+- R-13 PASS. Cahaya terbatas pada material, latar objek dan sakelar tema.
+- R-14 PASS. Kisi membandingkan karya secara setara. Daftar mengutamakan judul. Dialog menampilkan rasio asli.
+- R-19 PASS. Judul masuk dulu, objek berputar dan merespons gestur. Jejak mouse dibatasi pada objek dan kanvas. Jeda dan pengurangan gerak tersedia.
+- R-22 PASS. Kurva simpul di pembuka menjadi materi eksperimen interaktif.
 
 ## 3. Karakter
 
-- PASS. ENERGY 3 / RHYTHM 3 / MOTION 3.
-- PASS. Judul besar, komposisi asimetris, objek real-time.
-- PASS. Fokus berpindah dari bentuk ke karya, profil dan email.
-- PASS. Ruang kosong mengakomodasi rotasi.
-- PASS. Jingga menjadi aksen tunggal.
-- PASS. Titik jingga berulang pada judul.
-- PASS. Arah desain diumumkan sebelum pembuatan.
+- PASS. ENERGY 3 / RHYTHM 3 / MOTION 3 berasal dari arahan proyek.
+- PASS. Judul besar, pembuka asimetris dan putaran tiga dimensi menerapkan arahan tersebut.
+- PASS. Fokus beralih dari peran dan objek ke karya, kanvas, pengalaman dan email.
+- PASS. Margin menyatukan header, judul, galeri dan kontak. Jarak antarkelompok memisahkan fungsi.
+- PASS. Jingga menyoroti tindakan menuju karya dan pilihan pola.
+- PASS. Simpul, alur dan titik judul muncul kembali pada eksperimen dan navigasi.
+- PASS. Pembacaan arah desain diumumkan sebelum penyuntingan.
 
 ## 4. Konsistensi
 
-- C-1 PASS. Alasan desain tercatat di DESIGN.md.
-- C-2 PASS. Kontrol lolos uji interaksi.
-- C-3 PASS. Setiap bagian memuat identitas, bukti karya atau jalur kontak.
-- C-4 PASS. Tata letak sempit, keyboard, WebGL nonaktif dan gerak terbatas diuji.
-- C-5 PASS. Proyek berasal dari portofolio sebelumnya.
-- R-05 PASS. Komposisi pembuka, galeri, biografi dan kontak berbeda.
-- R-11 PASS. Kontrol arah bulat, gambar bersudut siku.
-- R-15 PASS. Scroll to work menyebut tujuan.
-- R-16 PASS. Teks menjelaskan aktivitas dan medium.
-- R-20 PASS. Siluet beralur dan motif radial mengikat identitas.
-- R-21 PASS. Palet studio tetap menyamakan tampilan render dan gambar cadangan.
-- R-29 PASS. Gading, tinta, dan jingga.
-- R-30 PASS. Kurva dan shader dirancang khusus.
-- R-31 PASS. DESIGN.md mencatat alasan warna, spasi, huruf, gerak dan tata letak.
-
-## Uji tambahan kursor
-- R-19 PASS. Dua belas titik jingga mengikuti gerakan mouse. Selisih posisi kepala dan ekor terukur saat mouse bergerak. Lingkaran membesar pada tombol untuk menandai target.
-- R-26 dan R-35 PASS. Hover pada Let’s talk mengaktifkan kelas over. Tombol Motion tetap dapat diklik dua arah dan Scroll to work mencapai #work.
-- R-03 dan R-39 PASS. Jejak tersembunyi pada simulasi sentuhan 390 × 844, preferensi reduced motion dan Motion off. Lapisan dekoratif tidak menerima klik dan diabaikan pembaca layar.
-
-## Klik mouse
-- R-19 PASS. Satu riak dan sepuluh partikel menandai titik tekan dengan transform dan opacity. Maksimal empat efek aktif teramati saat 12 klik cepat, lalu nol setelah 700 ms.
-- R-26 dan R-35 PASS. Efek memakai pointer-events none. Klik pemilih bentuk menampilkan 02. Uji Chrome dengan WebGL tidak mencatat kesalahan JavaScript.
-- R-39 PASS. Klik ketika Motion off dan reduced motion tidak membuat partikel. Efek khusus klik kiri mouse dan tersembunyi dari pembaca layar.
+- C-1 PASS. DESIGN.md mencatat tujuan warna, huruf, jarak, ikon dan gerak.
+- C-2 PASS. Rekaman kontrol mencakup klik, keyboard dan sentuhan emulasi.
+- C-3 PASS. Pembuka, karya, eksperimen, profil, pengalaman dan kontak memiliki isi khusus Rolis.
+- C-4 PASS. Dua tema, dua bahasa, layar sempit, gerak terbatas dan kegagalan WebGL diuji.
+- C-5 PASS. Gambar serta isi proyek berasal dari situs yang dikerjakan.
+- R-05 PASS. Galeri, bidang interaktif, linimasa dan kontak memakai susunan berbeda.
+- R-11 PASS. Tombol ikon berbentuk lingkaran, bingkai media bersudut lunak, dan pemilih pola memakai garis bawah.
+- R-15 PASS. Lihat karya, Unduh PNG dan Salin email menyatakan hasil tindakan.
+- R-16 PASS. Pengantar menyebut kasir kafe dan agenda kuliah.
+- R-20 PASS. Motif simpul beralur hadir di dua bagian interaktif.
+- R-21 PASS. Preferensi sistem menentukan tema awal, lalu pengguna dapat memilih sendiri.
+- R-29 PASS. Gading, tinta dan aksen jingga dipakai konsisten di luar gambar karya.
+- R-30 PASS. Identitas visual mengikuti geometri dan aset asli Rolis Motion.
+- R-31 PASS. DESIGN.md dan DECISIONS.md menyimpan alasan dan konsekuensi keputusan utama.
